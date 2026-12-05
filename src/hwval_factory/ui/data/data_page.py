@@ -196,7 +196,8 @@ class DataPage(QWidget):
         return candidate
 
     def reload(self) -> None:
-        path = Path(self.path_edit.text()) if self.path_edit.text() else self._csv_path()
+        shown = Path(self.path_edit.text()) if self.path_edit.text() else None
+        path = shown if shown is not None and shown.is_file() else self._csv_path()
         if path is None or not path.is_file():
             return
         try:
