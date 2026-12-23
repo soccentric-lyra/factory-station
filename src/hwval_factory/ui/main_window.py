@@ -274,7 +274,7 @@ class BenchWindow(QMainWindow):
             "One station for the whole factory flow: detect, load BOOT and the "
             "factory firmware, then write and validate SYS, CAL and DIAG.<br>"
             "FlatBuffers over HWLINK, artifacts tracked in git.<br><br>"
-            "© 2026 Sandesh Ghimire — MIT licence.",
+            "© 2026 Sandesh Ghimire — AGPL-3.0 licence.",
         )
 
     def closeEvent(self, event: Any) -> None:
