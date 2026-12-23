@@ -1,6 +1,6 @@
-"""SoCcentric desktop GUI icons: one glyph set, drawn sharp at any scale.
+"""SOCCENTRIC desktop GUI icons: one glyph set, drawn sharp at any scale.
 
-This file is shared by every SoCcentric PySide6 app (BOOT Flasher, Factory
+This file is shared by every SOCCENTRIC PySide6 app (BOOT Flasher, Factory
 Data, HWVAL Factory, HWVAL Studio).  Each app carries its own byte-identical
 copy next to ``soc_theme.py``, so the apps stay independent while they look
 the same; ``scripts/check-theme-sync.sh`` in the workspace repo checks the
@@ -309,7 +309,7 @@ BADGE_INSET = 0.22
 BADGE_STROKE = 1.9
 
 def paint_badge(painter: QPainter, glyph: str, rect: QRectF) -> None:
-    """Rounded accent tile with a white glyph: the SoCcentric app badge."""
+    """Rounded accent tile with a white glyph: the SOCCENTRIC app badge."""
     t = soc_theme.current()
     painter.save()
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)

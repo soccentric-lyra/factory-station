@@ -20,7 +20,7 @@ HWVAL Factory is a cross-platform PySide6 bench tool for STM32F767ZI boards. It 
 - **FlatBuffers over HWLINK** between the station and the factory firmware
   (protocol minor 4), with the `.sys/.cal/.diag` bytes carried unchanged.
 - Simulated board for every action, no hardware needed.
-- Sidebar, full menu bar and SVG icons in the shared SoCcentric look (one design shared with the other SoCcentric desktop apps: Inter (system sans fallback), a 22/15/13/12/11 px type scale, accent `#007AFF` (`#0A84FF` in dark), 10 px cards with hairline borders, 32 px buttons, pill status labels and a solid-accent current item in the sidebar. Light and dark follow the system colour scheme. `src/hostcore/soc_theme.py` is the shared theme file.)
+- Sidebar, full menu bar and SVG icons in the shared SOCCENTRIC look (one design shared with the other SOCCENTRIC desktop apps: Inter (system sans fallback), a 22/15/13/12/11 px type scale, accent `#007AFF` (`#0A84FF` in dark), 10 px cards with hairline borders, 32 px buttons, pill status labels and a solid-accent current item in the sidebar. Light and dark follow the system colour scheme. `src/hostcore/soc_theme.py` is the shared theme file.)
 - The old factory-data GUI is merged in: its Qt-free core, CLI
   (`hwval-factory-data`), CSV generators, rules, units, batches, manifests and
   C-API generator live under `src/hwval_factory/core/`.

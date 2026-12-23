@@ -1,4 +1,4 @@
-"""Icons for the bench pages: the shared SoCcentric set (``hostcore.soc_icons``).
+"""Icons for the bench pages: the shared SOCCENTRIC set (``hostcore.soc_icons``).
 
 All colours, fonts and style rules come from ``hostcore.soc_theme``.
 """

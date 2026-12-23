@@ -9,7 +9,7 @@ from hostcore import soc_icons, soc_theme
 
 
 def _palette(t: soc_theme.Tokens) -> dict[str, str]:
-    """The bench's colour names, filled from the shared SoCcentric tokens."""
+    """The bench's colour names, filled from the shared SOCCENTRIC tokens."""
     return {
         "bg": t.window, "surface": t.surface, "surface_alt": t.surface_alt,
         "border": t.border, "text": t.text, "muted": t.text_secondary,
@@ -34,7 +34,7 @@ _STATE_KEYS = {
 STATE_COLORS: dict[str, str] = {k: COLORS[v] for k, v in _STATE_KEYS.items()}
 
 def icon(name: str, color: str | None = None, size: int = 24) -> QIcon:
-    """A glyph of the shared SoCcentric set (``soc_icons``), tinted ``color``."""
+    """A glyph of the shared SOCCENTRIC set (``soc_icons``), tinted ``color``."""
     return soc_icons.icon(name, color or COLORS["text"], size)
 
 
@@ -52,7 +52,7 @@ def state_icon(state: str, size: int = 24) -> QIcon:
 
 
 def apply_theme(app: object) -> None:
-    """Apply the shared SoCcentric theme to a QApplication."""
+    """Apply the shared SOCCENTRIC theme to a QApplication."""
     if not hasattr(app, "setStyleSheet"):
         return
     tokens = soc_theme.apply(app)

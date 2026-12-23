@@ -1,6 +1,6 @@
-"""SoCcentric native look: Windows 11 Mica, Segoe UI, Fluent controls.
+"""SOCCENTRIC native look: Windows 11 Mica, Segoe UI, Fluent controls.
 
-Shared by every SoCcentric PySide6 app, byte-identical, next to ``soc_theme.py``.
+Shared by every SOCCENTRIC PySide6 app, byte-identical, next to ``soc_theme.py``.
 It leaves ``soc_theme.py`` alone and layers the native Windows look on top of
 it at run time:
 

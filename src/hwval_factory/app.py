@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     app = QApplication(sys.argv[:1])
     app.setApplicationName(APP_NAME)
-    app.setOrganizationName("SoCcentric")
+    app.setOrganizationName("SOCCENTRIC")
     app.setOrganizationDomain("soccentric.com")
     soc_native.install()   # Windows 11 look; no-op elsewhere
     soc_brand.install()    # one colour + the icon set

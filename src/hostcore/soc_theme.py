@@ -1,6 +1,6 @@
-"""SoCcentric desktop GUI theme: tokens, fonts and the one style sheet.
+"""SOCCENTRIC desktop GUI theme: tokens, fonts and the one style sheet.
 
-This file is the design spec for every SoCcentric PySide6 app (BOOT Flasher,
+This file is the design spec for every SOCCENTRIC PySide6 app (BOOT Flasher,
 Factory Data, HWVAL Factory, HWVAL Studio).  Each app is its own product and
 carries its own copy of the shared UI files next to each other:
 

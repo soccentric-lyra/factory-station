@@ -1,4 +1,4 @@
-"""Live debug-UART terminal, one file shared by the SoCcentric GUIs.
+"""Live debug-UART terminal, one file shared by the SOCCENTRIC GUIs.
 
 BOOT and every firmware print human-readable debug lines on USART6
 (PG14, Arduino D1) at 115200 8N1.  The ST-LINK VCP (/dev/ttyACM*) carries

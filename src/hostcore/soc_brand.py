@@ -1,6 +1,6 @@
-"""SoCcentric brand: one colour and one icon set for every app.
+"""SOCCENTRIC brand: one colour and one icon set for every app.
 
-Shared by every SoCcentric PySide6 app, byte-identical, next to ``soc_theme.py``.
+Shared by every SOCCENTRIC PySide6 app, byte-identical, next to ``soc_theme.py``.
 Applied at run time so ``soc_theme.py`` itself stays untouched:
 
 * one colour   the theme's green, orange and red status colours are mapped onto

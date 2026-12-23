@@ -44,7 +44,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
-# Shared verbatim with the other SoCcentric GUIs; its noqa tags serve their rules.
+# Shared verbatim with the other SOCCENTRIC GUIs; its noqa tags serve their rules.
 "src/hostcore/soc_terminal.py" = ["RUF100", "SIM105", "F401", "RUF012"]
 # Ported unchanged from factory-data-gui (its ruff config ignored B905).
 "src/hwval_factory/core/*.py" = ["B905"]

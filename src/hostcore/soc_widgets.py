@@ -1,4 +1,4 @@
-"""SoCcentric desktop GUI shell: the widgets every SoCcentric app is built from.
+"""SOCCENTRIC desktop GUI shell: the widgets every SOCCENTRIC app is built from.
 
 Shared, byte-identical, by BOOT Flasher, Factory Data, HWVAL Factory and HWVAL
 Studio (see ``soc_theme.py``).  Each app owns its copy; none imports another.
@@ -817,7 +817,7 @@ def confirm(parent: QWidget | None, title: str, text: str, ok_text: str,
 
 def about(parent: QWidget | None, app_name: str, version: str, glyph: str,
           text: str, details: str = "") -> None:
-    """The About dialog every SoCcentric app shows: badge, name, version, text."""
+    """The About dialog every SOCCENTRIC app shows: badge, name, version, text."""
     dialog = QDialog(parent)
     dialog.setWindowTitle(f"About {app_name}")
     dialog.setModal(True)
@@ -846,7 +846,7 @@ def about(parent: QWidget | None, app_name: str, version: str, glyph: str,
         extra.setFixedWidth(360)
         column.addWidget(extra, 0, Qt.AlignmentFlag.AlignHCenter)
     column.addSpacing(8)
-    company = label("© 2026 SoCcentric", "Caption")
+    company = label("© 2026 SOCCENTRIC", "Caption")
     company.setAlignment(Qt.AlignmentFlag.AlignHCenter)
     column.addWidget(company)
     column.addSpacing(12)
