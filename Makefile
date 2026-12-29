@@ -51,9 +51,10 @@ PACKAGING_STAMP := $(VENV)/.hwval-packaging-installed
 # Source-tree runs work without an editable install.
 export PYTHONPATH := src$(if $(PYTHONPATH),$(PATHSEP)$(PYTHONPATH))
 
-.PHONY: help venv install dev packaging-deps run demo smoke test \
+.PHONY: help all rebuild venv install dev packaging-deps run demo smoke test \
 	lint format typecheck check build package-linux package-macos \
-	package-windows hostkit version clean clean-data clean-all
+	package-windows hostkit version clean clean-data clean-all \
+	setup docker-install ci-image docker-image docker-build docker-test docker-lint
 
 help: ## Show this help
 	@echo "HWVAL Factory — common targets"
@@ -119,6 +120,11 @@ check: lint typecheck ## Lint and type-check
 build: packaging-deps ## Build the PyInstaller bundle
 	$(PY) -m PyInstaller --clean --noconfirm packaging/hwval-factory.spec
 
+all: build ## Build the default target (same as build)
+
+rebuild: clean ## Clean, then rebuild
+	@"$(MAKE)" --no-print-directory build
+
 package-linux: dev ## Build the Linux .deb/AppImage via packaging/build-linux.sh
 	@if [ "$(OS)" = "Windows_NT" ] || [ "$$(uname -s)" = "Darwin" ]; then \
 		echo "package-linux: run this target on Linux"; \
@@ -153,11 +159,10 @@ clean-data: ## Remove local bench data
 clean-all: clean clean-data ## Remove caches, runtime data and the virtualenv
 	rm -rf $(VENV)
 
-# Host prerequisites. Never uses sudo: Docker must already be installed and
-# the current user must be in the docker group. Everything else (buildx,
-# emulation, toolchains) is fetched through Docker into $$HOME.
+# Host prerequisites. Docker is installed if missing; buildx and toolchains
+# are fetched through Docker into $$HOME.
 .PHONY: setup docker-install
-setup: docker-install ## Prepare host: Docker access, buildx, emulation (no sudo)
+setup: docker-install ## Prepare host: Docker (installed if missing), buildx, emulation
 	@docker buildx version >/dev/null 2>&1 || { \
 		echo "Installing docker buildx plugin into $$HOME/.docker/cli-plugins..."; \
 		mkdir -p "$$HOME/.docker/cli-plugins" && \
@@ -166,14 +171,15 @@ setup: docker-install ## Prepare host: Docker access, buildx, emulation (no sudo
 		docker rm "$$c" >/dev/null; }
 	@echo "Host is ready."
 
-docker-install: ## Verify Docker is installed and usable without sudo
-	@command -v docker >/dev/null 2>&1 || { echo "ERROR: Docker is not installed. Ask an admin to install it and add $$(id -un) to the docker group."; exit 1; }
-	@docker info >/dev/null 2>&1 || { echo "ERROR: cannot reach the Docker daemon as $$(id -un). Add this user to the docker group."; exit 1; }
+docker-install: ## Install Docker if missing, add the user to docker group, verify access
+	@bash scripts/docker-install.sh
 
 # Containerised build/test/lint (no host Python packages, no sudo).
 .PHONY: ci-image docker-build docker-test docker-lint
-ci-image: docker-install ## Build the CI container (docker/ci.Dockerfile)
+ci-image: docker-install ## Build the CI container if missing (docker/ci.Dockerfile)
 	@docker image inspect factory-station-ci >/dev/null 2>&1 || docker build -t factory-station-ci -f docker/ci.Dockerfile docker
+
+docker-image: ci-image ## Alias: build the CI Docker image only if missing
 
 docker-build: ci-image ## Run make build inside the CI container
 	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) factory-station-ci make build
