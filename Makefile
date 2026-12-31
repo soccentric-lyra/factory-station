@@ -189,3 +189,8 @@ docker-test: ci-image ## Run make test inside the CI container
 
 docker-lint: ci-image ## Run make lint inside the CI container
 	docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e QT_QPA_PLATFORM=offscreen -v $(CURDIR):$(CURDIR) -w $(CURDIR) factory-station-ci make lint
+
+# Standard fleet target: run the same stages as .basecamp.yml locally.
+.PHONY: ci
+ci: ## Run the Basecamp pipeline stages locally (setup, build, test, lint)
+	@./bootstrap.sh
