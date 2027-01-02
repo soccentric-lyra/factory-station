@@ -194,3 +194,13 @@ docker-lint: ci-image ## Run make lint inside the CI container
 .PHONY: ci
 ci: ## Run the Basecamp pipeline stages locally (setup, build, test, lint)
 	@./bootstrap.sh
+
+# Release targets (moved here from the old .gitlab-ci.yml so .basecamp.yml is the single CI definition).
+.PHONY: package release
+package: build
+	@mkdir -p dist
+	ci/package.py --name factory-station --version "$$(ci/version.sh)" requirements.txt build-requirements.txt README.md LICENSE dist
+
+release: package
+	@[ -n "$$GITHUB_RELEASE_TOKEN" ] || { echo "release: GITHUB_RELEASE_TOKEN is not set"; exit 1; }
+	GITHUB_TOKEN="$$GITHUB_RELEASE_TOKEN" python3 ci/github_release.py --tag "$$(git describe --tags --abbrev=0 2>/dev/null || echo v$$(ci/version.sh))" --version "$$(ci/version.sh)" dist/*
